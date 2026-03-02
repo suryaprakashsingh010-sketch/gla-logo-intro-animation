@@ -1,0 +1,225 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* INTRO BACKGROUND (SUBTLE PREMIUM) */
+#intro {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #ffffff, #eef1f6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px; /* enables Z-axis depth */
+}
+
+/* 3D CONTAINER */
+.logo-3d {
+    transform-style: preserve-3d;
+}
+
+/* LOGO – PREMIUM DEPTH MOTION */
+.logo {
+    width: 160px;
+    opacity: 0;
+
+    animation: logoZIntro 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* TEXT */
+.uni-name {
+    margin-top: 20px;
+    font-size: 2rem;
+    color: #0f5132;
+    opacity: 0;
+    animation: textFade 1.4s ease forwards;
+    animation-delay: 1.8s;
+}
+
+.uni-tagline {
+    font-size: 1rem;
+    color: #555;
+    opacity: 0;
+    animation: textFade 1.4s ease forwards;
+    animation-delay: 2.2s;
+}
+
+/* Z-AXIS PREMIUM ANIMATION */
+@keyframes logoZIntro {
+    0% {
+        opacity: 0;
+        transform:
+            translateZ(-600px)
+            scale(0.5)
+            rotateX(25deg);
+    }
+
+    60% {
+        opacity: 1;
+        transform:
+            translateZ(40px)
+            scale(1.05)
+            rotateX(0deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            translateZ(0)
+            scale(1)
+            rotateX(0deg);
+    }
+}
+
+/* TEXT FADE */
+@keyframes textFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .logo {
+        width: 55vw;
+    }
+
+    .uni-name {
+        font-size: 1.4rem;
+    }
+}
+
+
+/* 3D CONTAINER */
+.logo-3d {
+    transform-style: preserve-3d;
+}
+
+/* CIRCULAR BACKGROUND (Z-AXIS EASY IN–OUT) */
+.logo-bg {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.12);
+
+    opacity: 0;
+    animation: circleZIntro 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* LOGO (SYNCED WITH CIRCLE) */
+.logo {
+    width: 160px;
+    opacity: 0;
+    animation: logoZIntro 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/*  EASY IN–OUT Z ANIMATION (CIRCLE) */
+@keyframes circleZIntro {
+    0% {
+        opacity: 0;
+        transform: translateZ(-500px) scale(0.7);
+    }
+    60% {
+        opacity: 1;
+        transform: translateZ(40px) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translateZ(0) scale(1);
+    }
+}
+
+
+@keyframes logoZIntro {
+    0% {
+        opacity: 0;
+        transform: translateZ(-500px) scale(0.7);
+    }
+    60% {
+        opacity: 1;
+        transform: translateZ(40px) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translateZ(0) scale(1);
+    }
+}
+
+
+
+/* UNIVERSITY NAME – PREMIUM REVEAL */
+.uni-name {
+    margin-top: 20px;
+    font-size: 2rem;
+    color: #0f5132;
+
+    opacity: 0;
+    letter-spacing: 6px;
+
+    animation: titleReveal 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: 1.9s;
+}
+
+/* TAGLINE – SOFT FADE */
+.uni-tagline {
+    margin-top: 6px;
+    font-size: 1rem;
+    color: #555;
+
+    opacity: 0;
+
+    animation: taglineReveal 1.2s ease forwards;
+    animation-delay: 2.4s;
+}
+
+/* TITLE ANIMATION */
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        letter-spacing: 6px;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 1px;
+    }
+}
+
+/* TAGLINE ANIMATION */
+@keyframes taglineReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    background: #f5f7fa;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
